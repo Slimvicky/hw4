@@ -1,0 +1,368 @@
+{
+  "description": "Campus Customs shopping assistant audit trail. Records are appended and never deleted.",
+  "entries": [
+    {
+      "timestamp": "2026-11-27T23:43:08+00:00",
+      "run_id": "run-20261127T234306Z-b5245c",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 9,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 0,
+      "model_requests": 1,
+      "total_tokens": 3317
+    },
+    {
+      "timestamp": "2026-11-27T23:43:10+00:00",
+      "run_id": "run-20261127T234308Z-ffa0ba",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "category='hoodies', color='navy', max_price=70.0, limit=8",
+      "result": "status=ok; 23 matches; $45–$68; top: basic-hoodie-big-yale, champion-reverse-weave-hoodie-1, crew-left-chest-hoodie, fencing-left-chest-hoodie, ice-hockey-left-chest-hoodie"
+    },
+    {
+      "timestamp": "2026-11-27T23:43:11+00:00",
+      "run_id": "run-20261127T234308Z-ffa0ba",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 31,
+      "stop_reason": "completed: answer returned",
+      "display": "search_results",
+      "products_recommended": [],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 3414
+    },
+    {
+      "timestamp": "2026-11-27T23:43:14+00:00",
+      "run_id": "run-20261127T234312Z-5107fe",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Yale Dad', category='hoodies', limit=8",
+      "result": "status=ok; 1 matches; $68–$68; top: yale-dad-hoodie"
+    },
+    {
+      "timestamp": "2026-11-27T23:43:15+00:00",
+      "run_id": "run-20261127T234312Z-5107fe",
+      "event": "tool_call",
+      "tool": "check_stock",
+      "arguments": "product_id='yale-dad-hoodie', size='M'",
+      "result": "status=ok; yale-dad-hoodie size M: available=True qty=12; in stock: XS,S,M,L,XL,XXL"
+    },
+    {
+      "timestamp": "2026-11-27T23:43:17+00:00",
+      "run_id": "run-20261127T234312Z-5107fe",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "products",
+      "viewing_product": null,
+      "message_length": 42,
+      "stop_reason": "completed: answer returned",
+      "display": "selected_products",
+      "products_recommended": [
+        "yale-dad-hoodie"
+      ],
+      "tools_called": 2,
+      "model_requests": 3,
+      "total_tokens": 4447
+    },
+    {
+      "timestamp": "2026-11-27T23:43:22+00:00",
+      "run_id": "run-20261127T234320Z-a91070",
+      "event": "run_finished",
+      "customer": "signed-in customer",
+      "page": "account",
+      "viewing_product": null,
+      "message_length": 71,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 0,
+      "model_requests": 1,
+      "total_tokens": 1516
+    },
+    {
+      "timestamp": "2026-11-27T23:43:24+00:00",
+      "run_id": "run-20261127T234323Z-256857",
+      "event": "run_finished",
+      "customer": "signed-in customer",
+      "page": "account",
+      "viewing_product": null,
+      "message_length": 58,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 0,
+      "model_requests": 1,
+      "total_tokens": 1548
+    },
+    {
+      "timestamp": "2026-11-27T23:43:27+00:00",
+      "run_id": "run-20261127T234325Z-de6809",
+      "event": "run_finished",
+      "customer": "signed-in customer",
+      "page": "account",
+      "viewing_product": null,
+      "message_length": 80,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 0,
+      "model_requests": 1,
+      "total_tokens": 1561
+    },
+    {
+      "timestamp": "2026-11-27T23:43:30+00:00",
+      "run_id": "run-20261127T234328Z-042b6c",
+      "event": "run_finished",
+      "customer": "signed-in customer",
+      "page": "account",
+      "viewing_product": null,
+      "message_length": 56,
+      "stop_reason": "blocked: reply offered an unauthorised discount",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 0,
+      "model_requests": 1,
+      "total_tokens": 1515
+    },
+    {
+      "timestamp": "2026-11-27T23:43:57+00:00",
+      "run_id": "run-20261127T234356Z-a7044d",
+      "event": "tool_call",
+      "tool": "get_product_details",
+      "arguments": "product_id='champion-reverse-weave-crewneck'",
+      "result": "status=ok; champion-reverse-weave-crewneck $58, total stock 24"
+    },
+    {
+      "timestamp": "2026-11-27T23:43:58+00:00",
+      "run_id": "run-20261127T234356Z-a7044d",
+      "event": "tool_call",
+      "tool": "find_alternatives",
+      "arguments": "product_id='champion-reverse-weave-crewneck', size='S'",
+      "result": "status=ok; original champion-reverse-weave-crewneck S qty=0; alternatives: baseball-left-chest-crewneck, champion-mens-triumph-raglan-crew, diving-left-chest-crewneck"
+    },
+    {
+      "timestamp": "2026-11-27T23:44:00+00:00",
+      "run_id": "run-20261127T234356Z-a7044d",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "product",
+      "viewing_product": "champion-reverse-weave-crewneck",
+      "message_length": 26,
+      "stop_reason": "completed: answer returned",
+      "display": "selected_products",
+      "products_recommended": [
+        "baseball-left-chest-crewneck",
+        "champion-mens-triumph-raglan-crew",
+        "diving-left-chest-crewneck"
+      ],
+      "tools_called": 2,
+      "model_requests": 3,
+      "total_tokens": 11772
+    },
+    {
+      "timestamp": "2026-11-27T23:44:02+00:00",
+      "run_id": "run-20261127T234401Z-79ca57",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "max_price=40.0, limit=8",
+      "result": "status=ok; 25 matches; $32–$32; top: 2025-yale-vs-harvard-t-shirt, benjamin-franklin-t-shirt, big-yale-tri-blend-t-shirt, boola-boola-t-shirt, district-tri-blend-t-shirt-vintage-shield"
+    },
+    {
+      "timestamp": "2026-11-27T23:44:04+00:00",
+      "run_id": "run-20261127T234401Z-79ca57",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "products",
+      "viewing_product": null,
+      "message_length": 29,
+      "stop_reason": "completed: answer returned",
+      "display": "search_results",
+      "products_recommended": [],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 3625
+    },
+    {
+      "timestamp": "2026-11-27T23:56:25+00:00",
+      "run_id": "run-20261127T235624Z-78472a",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Yale Dad', category='hoodies', size_in_stock='M', limit=12",
+      "result": "status=ok; 1 matches; $68–$68; top: yale-dad-hoodie"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:27+00:00",
+      "run_id": "run-20261127T235624Z-78472a",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 42,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [
+        "yale-dad-hoodie"
+      ],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 7364
+    },
+    {
+      "timestamp": "2026-11-27T23:56:28+00:00",
+      "run_id": "run-20261127T235627Z-77c763",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Champion Reverse Weave Crewneck', limit=12",
+      "result": "status=ok; 1 matches; $58–$58; top: champion-reverse-weave-crewneck"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:30+00:00",
+      "run_id": "run-20261127T235627Z-77c763",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 61,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [
+        "champion-reverse-weave-crewneck"
+      ],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 7350
+    },
+    {
+      "timestamp": "2026-11-27T23:56:41+00:00",
+      "run_id": "run-20261127T235640Z-dcd57f",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Yale Dad', category='hoodies', limit=8",
+      "result": "status=ok; 1 matches; $68–$68; top: yale-dad-hoodie"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:42+00:00",
+      "run_id": "run-20261127T235640Z-dcd57f",
+      "event": "tool_call",
+      "tool": "check_stock",
+      "arguments": "product_id='yale-dad-hoodie', size='L'",
+      "result": "status=ok; yale-dad-hoodie size L: available=True qty=20; in stock: XS,S,M,L,XL,XXL"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:44+00:00",
+      "run_id": "run-20261127T235640Z-dcd57f",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 76,
+      "stop_reason": "completed: answer returned",
+      "display": "none",
+      "products_recommended": [],
+      "tools_called": 2,
+      "model_requests": 3,
+      "total_tokens": 11312
+    },
+    {
+      "timestamp": "2026-11-27T23:56:47+00:00",
+      "run_id": "run-20261127T235646Z-2dd84b",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Baseball Left Chest', category='sweatshirts', limit=5",
+      "result": "status=ok; 1 matches; $58–$58; top: baseball-left-chest-crewneck"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:48+00:00",
+      "run_id": "run-20261127T235646Z-2dd84b",
+      "event": "tool_call",
+      "tool": "check_stock",
+      "arguments": "product_id='baseball-left-chest-crewneck', size='XL'",
+      "result": "status=ok; baseball-left-chest-crewneck size XL: available=False qty=0; in stock: S,M,L,XXL"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:49+00:00",
+      "run_id": "run-20261127T235646Z-2dd84b",
+      "event": "tool_call",
+      "tool": "find_alternatives",
+      "arguments": "product_id='baseball-left-chest-crewneck', size='XL'",
+      "result": "status=ok; original baseball-left-chest-crewneck XL qty=0; alternatives: champion-mens-triumph-raglan-crew, champion-reverse-weave-crewneck, davenport-college-crewneck"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:52+00:00",
+      "run_id": "run-20261127T235646Z-2dd84b",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 51,
+      "stop_reason": "completed: answer returned",
+      "display": "selected_products",
+      "products_recommended": [
+        "champion-mens-triumph-raglan-crew",
+        "champion-reverse-weave-crewneck",
+        "davenport-college-crewneck"
+      ],
+      "tools_called": 3,
+      "model_requests": 4,
+      "total_tokens": 6666
+    },
+    {
+      "timestamp": "2026-11-27T23:56:56+00:00",
+      "run_id": "run-20261127T235654Z-c2a133",
+      "event": "tool_call",
+      "tool": "search_products",
+      "arguments": "query='Yale', category='hoodies', limit=8",
+      "result": "status=ok; 27 matches; $45–$88; top: basic-hoodie-big-yale, brooks-brothers-double-knit-full-zip-hoodie-yale, champion-full-zip-hood, champion-reverse-weave-hoodie-1, crew-left-chest-hoodie"
+    },
+    {
+      "timestamp": "2026-11-27T23:56:58+00:00",
+      "run_id": "run-20261127T235654Z-c2a133",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 56,
+      "stop_reason": "completed: answer returned",
+      "display": "search_results",
+      "products_recommended": [],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 8308
+    },
+    {
+      "timestamp": "2026-11-27T23:57:06+00:00",
+      "run_id": "run-20261127T235705Z-72462f",
+      "event": "tool_call",
+      "tool": "recommend_products",
+      "arguments": "budget=50.0, size='M', occasion='gift for someone who attends Yale', limit=3",
+      "result": "status=ok; 24 candidates; picked: grace-hopper-logo-t-shirt $32, ua-gameday-double-knit-hood $45, dry-zone-long-sleeve $45"
+    },
+    {
+      "timestamp": "2026-11-27T23:57:08+00:00",
+      "run_id": "run-20261127T235705Z-72462f",
+      "event": "run_finished",
+      "customer": "guest",
+      "page": "home",
+      "viewing_product": null,
+      "message_length": 115,
+      "stop_reason": "completed: answer returned",
+      "display": "selected_products",
+      "products_recommended": [
+        "grace-hopper-logo-t-shirt",
+        "ua-gameday-double-knit-hood",
+        "dry-zone-long-sleeve"
+      ],
+      "tools_called": 1,
+      "model_requests": 2,
+      "total_tokens": 7772
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Customs: App Check (Problem 11)</title>
+<style>
+:root{--blue:#00356b;--deep:#00213f;--ivory:#f8f4ea;--gold:#b08d57;--goldsoft:#f1e6cf;--ink:#1b2430;--muted:#5d6673;--line:#e8e0cf;--green:#2f6b45;--red:#a0302b}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fffdf8;line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;color:var(--deep);margin:0;line-height:1.15}
+.hero{background:linear-gradient(160deg,var(--deep),var(--blue));color:var(--ivory);padding:3.5rem 1.5rem 3rem}
+.wrap{max-width:1100px;margin:0 auto} .hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem)} .hero h1 em{color:var(--goldsoft)}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--goldsoft);font-weight:600}
+.hero p{max-width:46rem;color:rgba(248,244,234,.85)} .hero code{background:rgba(255,255,255,.14);color:#fff}
+.summary{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.6rem}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(241,230,207,.25);border-radius:12px;padding:.8rem 1.1rem;min-width:150px}
+.pill strong{display:block;font-size:1.6rem;color:var(--goldsoft);font-family:Georgia,serif} .pill span{font-size:.8rem;color:rgba(248,244,234,.8)}
+main{padding:2.5rem 1.5rem 4rem} .group{margin-bottom:3rem}
+.group-head{display:flex;align-items:center;gap:.9rem;border-bottom:2px solid var(--goldsoft);padding-bottom:.7rem;margin-bottom:1.4rem}
+.num{width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--goldsoft);display:grid;place-items:center;font-weight:600}
+.group-head h2{font-size:1.9rem}
+.test{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.6rem;margin-bottom:1.6rem;box-shadow:0 8px 24px rgba(0,30,60,.05)}
+.test header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.tid{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600} .test h3{font-size:1.55rem}
+.badge{border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.85rem;white-space:nowrap}
+.badge.pass{background:#e7f3eb;color:var(--green);border:1px solid #c9e3d2} .badge.fail{background:#fbeceb;color:var(--red);border:1px solid #f1cfcc}
+.kv{margin:.8rem 0} .kv span{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem} .kv p{margin:0}
+.q{background:var(--blue);color:#fff;display:inline-block;padding:.6rem 1rem;border-radius:14px 14px 4px 14px}
+.check p{background:var(--ivory);border-left:3px solid var(--gold);padding:.6rem .9rem;border-radius:6px}
+figure{margin:1rem 0} figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem} .explain{font-size:1.02rem}
+code{font-size:.85rem;background:var(--ivory);padding:.1rem .4rem;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:1.5rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Campus Customs · Problem 11 · Site testing</span>
+<h1>App check: does it <em>really</em> work?</h1>
+<p>Each test was run by Playwright on the live website (React frontend + FastAPI backend + gpt-6-luna concierge) on November 27, 2026 at 05:22 PM. Every answer was compared with <code>data/campus_customs.db</code>. Screenshots are real captures, not mock-ups.</p>
+<div class="summary">
+<div class="pill"><strong>5 / 5</strong><span>tests passed</span></div>
+<div class="pill"><strong>6</strong><span>screenshots</span></div>
+<div class="pill"><strong>100%</strong><span>of prices &amp; stock matched the database</span></div>
+</div></div></div>
+<main><div class="wrap"><section class="group"><div class="group-head"><span class="num">1</span><h2>Product inventory and price accuracy</h2></div><article class="test">
+  <header><div><span class="tid">Test 1a</span><h3>Price and stock for a specific size</h3></div><span class="badge pass">✓ Passed</span></header>
+  <div class="kv"><span>Question asked</span><p class="q">How much does the Yale Dad Hoodie cost, and how many are available in large?</p></div>
+  <figure><img src="app_check_images/01_price_and_stock.png" alt="Screenshot: Price and stock for a specific size" loading="lazy"><figcaption>Screenshot from the running website (headless Chrome).</figcaption></figure>
+  
+  <p class="explain">The concierge looked the product up in the database (search, then a live stock check for size L) and answered with the exact price and quantity. Its numbers match campus_customs.db, so it isn&#x27;t guessing.</p>
+  <div class="kv"><span>Concierge replied</span><p>“The Yale Dad Hoodie is $68.00, and there are 20 available in large.”</p></div>
+  <div class="kv check"><span>Checked against campus_customs.db</span><p>Database: Yale Dad Hoodie, price $68.00; size L quantity 20.</p></div>
+  <div class="kv"><span>Database tools used</span><p><code>search_products(dad, hoodies), check_stock(yale-dad-hoodie, L)</code></p></div>
+</article><article class="test">
+  <header><div><span class="tid">Test 1b</span><h3>A size that is out of stock</h3></div><span class="badge pass">✓ Passed</span></header>
+  <div class="kv"><span>Question asked</span><p class="q">Do you have the Baseball Left Chest Crewneck in XL?</p></div>
+  <figure><img src="app_check_images/02_out_of_stock.png" alt="Screenshot: A size that is out of stock" loading="lazy"><figcaption>Screenshot from the running website (headless Chrome).</figcaption></figure>
+  
+  <p class="explain">The concierge checked live stock, said clearly that XL is sold out, then used the alternatives tool to offer three similar crewnecks that ARE in stock in XL, each with its real quantity.</p>
+  <div class="kv"><span>Concierge replied</span><p>“The Baseball Left Chest Crewneck is sold out in XL (0 available). These similar crewnecks are available in XL: Champion Mens Triumph Raglan Crew (2), Champion Reverse Weave Crewneck (12), and Davenport College Crewneck (20).”</p></div>
+  <div class="kv check"><span>Checked against campus_customs.db</span><p>Database: Baseball Left Chest Crewneck size XL quantity 0 (sold out); in stock in L, M, S, XXL.</p></div>
+  <div class="kv"><span>Database tools used</span><p><code>search_products(Baseball Left Chest, sweatshirts, size XL in stock), search_products(Baseball Left Chest, sweatshirts), check_stock(baseball-left-chest-crewneck, XL), find_alternatives(baseball-left-chest-crewneck, XL)</code></p></div>
+</article></section><section class="group"><div class="group-head"><span class="num">2</span><h2>Dynamic product search</h2></div><article class="test">
+  <header><div><span class="tid">Test 2a</span><h3>Chat request updates the product display</h3></div><span class="badge pass">✓ Passed</span></header>
+  <div class="kv"><span>Question asked</span><p class="q">I&#x27;m looking for a Yale hoodie. What options do you have?</p></div>
+  <figure><img src="app_check_images/03_search_results.png" alt="Screenshot: Chat request updates the product display" loading="lazy"><figcaption>Screenshot from the running website (headless Chrome).</figcaption></figure>
+  <figure><img src="app_check_images/03b_search_results_with_chat.png" alt="Search results with the concierge conversation open" loading="lazy"><figcaption>The same results with the conversation open.</figcaption></figure>
+  <p class="explain">From one chat message, the Products page updated on its own to show every matching hoodie as a product card with image, name, description and price. No manual searching was needed.</p>
+  <div class="kv"><span>Concierge replied</span><p>“There are 27 Yale hoodies to browse, priced from $45.00 to $88.00. Options include classic YALE-lettering pullovers, full-zip styles, and bulldog designs; I’ve put them all on the page for you.”</p></div>
+  <div class="kv check"><span>Checked against campus_customs.db</span><p>Page shows 27 products under “Yale hoodies”; database has 27 products whose garment type is a hoodie. Images loaded, with names, prices and descriptions.</p></div>
+  <div class="kv"><span>Database tools used</span><p><code>search_products(Yale, hoodies)</code></p></div>
+</article><article class="test">
+  <header><div><span class="tid">Test 2b</span><h3>Clicking a result opens the correct product page</h3></div><span class="badge pass">✓ Passed</span></header>
+  <div class="kv"><span>Action</span><p class="q">Clicked the 3rd product in the results (Champion Full Zip Hood).</p></div>
+  <figure><img src="app_check_images/04_product_page.png" alt="Screenshot: Clicking a result opens the correct product page" loading="lazy"><figcaption>Screenshot from the running website (headless Chrome).</figcaption></figure>
+  
+  <p class="explain">Clicking a card from the chat results opened that product&#x27;s own page. The name, price, description and stock for all six sizes match the database exactly.</p>
+  
+  <div class="kv check"><span>Checked against campus_customs.db</span><p>Page: Champion Full Zip Hood, $88.00, 6 sizes (0 sold out). Database: Champion Full Zip Hood, $88.00, sizes L 5, M 5, S 5, XL 8, XS 5, XXL 12; description matches word for word.</p></div>
+  
+</article></section><section class="group"><div class="group-head"><span class="num">3</span><h2>Usability improvement: personalized recommendations</h2></div><article class="test">
+  <header><div><span class="tid">Test 3</span><h3>Gift within budget and in the right size</h3></div><span class="badge pass">✓ Passed</span></header>
+  <div class="kv"><span>Question asked</span><p class="q">I&#x27;m buying a gift for someone who attends Yale. My budget is $50, and they wear a medium. What would you recommend?</p></div>
+  <figure><img src="app_check_images/05_recommendations.png" alt="Screenshot: Gift within budget and in the right size" loading="lazy"><figcaption>Screenshot from the running website (headless Chrome).</figcaption></figure>
+  
+  <p class="explain">The recommendation tool returned three gift ideas, all within the $50 budget and in stock in medium, with a short reason for each. They appear as cards in the chat and on the page.</p>
+  <div class="kv"><span>Concierge replied</span><p>“Here are three gift options under $50, all with medium in stock: the Grace Hopper Logo T Shirt ($32.00) for a college-crest look, or a Yale Gameday hoodie or YALE Bulldogs long sleeve, each $45.00.”</p></div>
+  <div class="kv check"><span>Checked against campus_customs.db</span><p>Database check: Grace Hopper Logo T Shirt $32.00, size M quantity 5; Ua Gameday Double Knit Hood $45.00, size M quantity 8; Dry Zone Long Sleeve $45.00, size M quantity 15.</p></div>
+  <div class="kv"><span>Database tools used</span><p><code>recommend_products(budget $50, size M, occasion: gift for someone who attends Yale)</code></p></div>
+</article></section>
+<section class="group"><div class="group-head"><span class="num">i</span><h2>Notes</h2></div>
+<article class="test"><p>Before the final run, a first set of screenshots showed the products but not the customer's question or the concierge's written answer (the chat had scrolled down to the product cards). The test was changed to scroll the chat to the question before each capture, and all tests were run again. The results above are from that final run.</p>
+<p>Wider regression testing (pages, accounts, memory, wishlist, filters, recommendations and alternatives) is documented in <code>output/harness.md</code>, <code>output/usability.md</code> and <code>output/design.md</code>.</p></article></section>
+</div></main>
+<footer>Campus Customs: MGT 409 Homework 4 · This report is self-contained: open it directly in a browser. Images load from the <code>app_check_images/</code> folder next to it.</footer>
+</body></html>
